@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* IDEA  a cabinet of portfolio folders. Every teacher gets her own seal (بصمة): a geometric stamp generated from her name,
-         so no two are alike, with her subject's emblem at its heart. Folders open a little when you reach for them.
+/* IDEA  a cabinet of portfolio folders, filed in drawers by subject. Each folder holds a miniature cover sheet
+         with the subject emblem; folders open a little when you reach for them.
    COLOUR same approved palette as /evaluation; one warm gold dot per seal, echoing the cover. */
 :root{
 --ground:#F8EDF2;--sheet:#FFF9FC;--sheet2:#FFFDFE;--select:#F5E5EB;--rule:#ECD4DF;--draw:#DBABBB;--ink:#29313A;--muted:#775F6B;--gold:#F2C94C;
@@ -80,7 +80,7 @@ svg.ic .a{stroke:var(--draw)}
 .mf .folder{pointer-events:none}
 .mf .folder h3{font-size:clamp(14px,1.05vw,18px)}
 .mf .folder .act,.mf .folder .spec{display:none}
-.mf .seal{width:62%}
+.mf .doc{width:56%}
 
 /* ================= sections ================= */
 .sec{padding-block:clamp(56px,9vh,110px)}
@@ -131,9 +131,15 @@ svg.ic .a{stroke:var(--draw)}
 .folder .paper{position:absolute;top:12px;left:16px;width:28%;height:60px;background:var(--sheet2);border:1px solid var(--rule);border-radius:10px 10px 0 0;z-index:-1;transition:translate 520ms var(--spring);background-image:repeating-linear-gradient(180deg,transparent 0 13px,var(--select) 13px 15px);background-position:0 12px}
 .folder .body{position:relative;z-index:1;height:100%;background:var(--sheet);border:1px solid var(--rule);border-radius:4px 22px 22px 22px;padding:18px 18px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;box-shadow:0 1px 2px rgba(41,49,58,.04),0 14px 34px -24px rgba(41,49,58,.28);transition:translate 360ms var(--ease-out),box-shadow 360ms ease,border-color 220ms ease}
 .folder .body::before{content:"";position:absolute;inset:10px;border:1px dashed var(--rule);border-radius:2px 16px 16px 16px;pointer-events:none;opacity:.7}
-.seal{width:min(64%,150px);aspect-ratio:1;margin:2px 0 8px;display:block}
-.seal .petals{transform-origin:60px 60px;transition:transform 1200ms var(--ease-out)}
-.seal .ring2{transform-origin:60px 60px;transition:transform 1400ms var(--ease-out)}
+.doc{position:relative;width:min(58%,138px);aspect-ratio:.74;margin:4px 0 12px;background:#fff;border:1px solid var(--rule);border-radius:8px;box-shadow:0 1px 2px rgba(41,49,58,.05),0 12px 22px -16px rgba(41,49,58,.35);display:flex;flex-direction:column;align-items:center;overflow:hidden;transition:translate 420ms var(--ease-out),rotate 420ms var(--ease-out)}
+.doc .band{position:absolute;inset:0 0 auto;height:30%;background:linear-gradient(180deg,var(--select),var(--sheet));border-bottom:1px solid var(--rule)}
+.doc .band::after{content:"";position:absolute;right:10%;bottom:-1px;width:34%;height:2px;background:var(--draw)}
+.doc .emb{position:relative;margin-top:16%;width:40%;aspect-ratio:1;border-radius:50%;background:var(--sheet2);border:1px solid var(--draw);display:grid;place-items:center;box-shadow:0 0 0 4px #fff}
+.doc .emb svg{width:56%;height:56%}
+.doc .dt{margin-top:9%;font-family:var(--head);font-size:12px;line-height:1.3;color:var(--ink)}
+.doc .ln{margin-top:7%;width:62%;height:3px;border-radius:3px;background:var(--select)}
+.doc .ln.s{margin-top:5%;width:42%;background:var(--rule)}
+.doc .yr{margin-top:auto;margin-bottom:9%;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .folder h3{font-size:clamp(18px,1.2vw,22px);line-height:1.5;position:relative}
 .spec{color:var(--muted);font-size:.84em;position:relative}
 .act{margin-top:auto;padding-top:14px;width:100%;position:relative}
@@ -145,15 +151,12 @@ svg.ic .a{stroke:var(--draw)}
 @media(hover:hover) and (pointer:fine){
 .folder:hover .body,.folder:focus-within .body{translate:0 -4px;border-color:var(--draw);box-shadow:0 22px 44px -26px rgba(41,49,58,.38)}
 .folder:hover .paper,.folder:focus-within .paper{translate:0 -16px}
-.folder:hover .petals,.folder:focus-within .petals{transform:rotate(22.5deg)}
-.folder:hover .ring2,.folder:focus-within .ring2{transform:rotate(-40deg)}
+.folder:hover .doc,.folder:focus-within .doc{translate:0 -6px;rotate:-1.5deg}
 .open:hover{border-color:var(--draw);box-shadow:0 10px 22px -14px rgba(41,49,58,.35)}.open:hover svg{transform:translate(-2px,-2px)}}
 .empty{grid-column:1/-1;padding:28px;text-align:center;border:1px dashed var(--rule);border-radius:20px;background:var(--sheet)}
 @media(prefers-reduced-motion:no-preference){
 .reveal .folder{animation:drop 620ms var(--ease-out) both;animation-delay:calc(var(--i) * 40ms)}
 @keyframes drop{from{opacity:0;translate:0 16px}}
-.reveal .seal .petals{animation:bloom 1100ms var(--ease-out) both;animation-delay:calc(var(--i) * 40ms + 150ms)}
-@keyframes bloom{from{transform:rotate(-30deg) scale(.85);opacity:0}}
 .arc.a1,.arc.a2{stroke-dasharray:1;stroke-dashoffset:1}
 .arc.a1{animation:draw 820ms 80ms var(--ease-io) forwards}
 .arc.a2{animation:draw 820ms 260ms var(--ease-io) forwards}
@@ -200,7 +203,7 @@ footer span,footer a{font-size:14px;color:var(--muted)}
       <p class="kick">العام الدراسي ١٤٤٨هـ</p>
       <h1>ملفات إنجاز&nbsp;<span class="u">المعلمات</span></h1>
       <p class="l2">ابتدائية شركة مدارس بنات الغد الأهلية</p>
-      <p class="l3">لكل معلمة بصمتها؛ ختمٌ لا يتكرر، يحمل في قلبه رمز تخصصها، ويفتح ملف إنجازها.</p>
+      <p class="l3">ملفات معلماتنا مرتبة في خزانة واحدة حسب التخصص؛ افتحي أي ملف لتطّلعي على ممارساتها وشواهد عملها.</p>
       <a class="btn" href="#teachers">افتحي الخزانة<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:2"><path d="M6 9l6 6 6-6"/></svg></a>
       <div class="stats"><div class="stat"><b id="sTeachers"></b><span>معلمة</span></div><div class="stat"><b id="sSpecs"></b><span>تخصصات</span></div></div>
     </div>
@@ -258,7 +261,7 @@ footer span,footer a{font-size:14px;color:var(--muted)}
 {"name":"فاطمة حمد العنزي","spec":"التربية الفنية","url":"https://sites.google.com/view/f1231at/الصفحة-الرئيسية"},
 {"name":"مرام عمير غازي العنزي","spec":"المهارات الرقمية","url":""},
 {"name":"أريام محسن الرويلي","spec":"المهارات الحياتية","url":""},
-{"name":"أصالة صالح عويد العنزي","spec":"","url":""}
+{"name":"أصالة صالح عويد العنزي","spec":"صعوبات التعلم","url":""}
 ]
 </script>
 <script>
@@ -280,40 +283,17 @@ const EMBLEMS = {
   'المهارات الحياتية': '<path d="M12 15V9.5"/><path class="a" d="M12 9.5C12 6.8 10 5 7 5c0 2.8 2 4.5 5 4.5zM12 11.3c0-2.5 1.9-4.2 4.6-4.2 0 2.5-1.9 4.2-4.6 4.2z"/><path d="M3.5 14.5 7 17.8h10l3.5-3.3"/><path d="M6.2 20.5h11.6"/>',
   'التربية البدنية': '<circle cx="13.5" cy="12" r="6.5"/><path d="M13.5 5.5c-2 2-2 11 0 13M13.5 5.5c2 2 2 11 0 13M7 12h13"/><path class="a" d="M2.5 8.5h3M1.8 12h3M2.5 15.5h3"/>',
   'التربية الفنية': '<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.8 1.8-1.7 0-1.2-1-1.6-1-2.6 0-.9.7-1.6 1.7-1.6h2.2a3.8 3.8 0 0 0 3.8-3.8C20.5 6.9 16.7 3.5 12 3.5z"/><circle class="a" cx="7.8" cy="11" r="1.2"/><circle class="a" cx="10.8" cy="7.4" r="1.2"/><circle class="a" cx="15.2" cy="8" r="1.2"/>',
+  'صعوبات التعلم': '<path d="M3.5 19.5h4v-4h4v-4h4v-4h5"/><path class="a" d="M5 12.5 11 6.5M11 6.5H7.4M11 6.5v3.6"/>',
   'المهارات الرقمية': '<rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path d="M9 20.5h6M12 16v4.5"/><path class="a" d="m10 8-2.2 2.2L10 12.5M14 8l2.2 2.2-2.2 2.3"/>'
 };
 const BOOK = '<path d="M12 6.5C10 5 7 4.6 4 5v13.5c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5z"/><path class="a" d="M12 6.5V20"/>';
 const em = s => EMBLEMS[s] || BOOK;
 const icon = (s, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${em(s)}</svg>`;
 
-/* the seal: a geometric emblem in the manner of an official stamp, generated from the teacher's name.
-   Same name, same seal; star order, rotation, bezel and inner frame vary, so no two are alike. */
+/* the cover sheet: each folder holds a miniature of the portfolio's front page — subject emblem, title, year.
+   Uniform and quiet; the folder and the subject carry the identity. */
 const hash = s => { let h = 2166136261; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
-const P = (r, a) => [(60 + r * Math.cos(a)).toFixed(2), (60 + r * Math.sin(a)).toFixed(2)];
-function star(p, q, r, rot) { let d = ''; for (let i = 0; i < p; i++) { const [x, y] = P(r, rot + (i * q % p) * 2 * Math.PI / p); d += (i ? 'L' : 'M') + x + ' ' + y; } return d + 'Z'; }
-function poly(p, r, rot) { let d = ''; for (let i = 0; i < p; i++) { const [x, y] = P(r, rot + i * 2 * Math.PI / p); d += (i ? 'L' : 'M') + x + ' ' + y; } return d + 'Z'; }
-function seal(t) {
-  const h = hash(t.name);
-  const p = [8, 10, 12, 16, 8, 12][h % 6], q = p >= 12 ? 5 : 3, /* coprime with p so the star is drawn in one stroke */ rot = ((h >>> 3) % 90) * Math.PI / 180;
-  const inner = [4, 6, 8, 0][(h >>> 8) % 4], ticks = [36, 48, 60, 72][(h >>> 11) % 4], every = [3, 4, 6][(h >>> 14) % 3];
-  const ringDash = ['', '1 3.5', '4 3'][(h >>> 17) % 3], g = ((h >>> 20) % 360) * Math.PI / 180, double = (h >>> 29) & 1;
-  let tk = '';
-  for (let i = 0; i < ticks; i++) { const a = i * 2 * Math.PI / ticks, long = i % every === 0; const [x1, y1] = P(long ? 49 : 51, a), [x2, y2] = P(54, a); tk += `M${x1} ${y1}L${x2} ${y2}`; }
-  const [gx, gy] = P(58, g);
-  return `<svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
-    <circle cx="60" cy="60" r="58" fill="#FFFDFE" stroke="#ECD4DF"/>
-    <g class="ring2"><path d="${tk}" stroke="#DBABBB" stroke-width=".9" stroke-linecap="round"/></g>
-    <circle cx="60" cy="60" r="46" fill="none" stroke="#DBABBB" stroke-width="1"${ringDash ? ` stroke-dasharray="${ringDash}" stroke-linecap="round"` : ''}/>
-    ${double ? '<circle cx="60" cy="60" r="43" fill="none" stroke="#ECD4DF" stroke-width=".8"/>' : ''}
-    <g class="petals">
-      <path d="${star(p, q, 40, rot)}" fill="#F5E5EB" fill-opacity=".55" stroke="#C98BA2" stroke-width="1" stroke-linejoin="round"/>
-      ${inner ? `<path d="${poly(inner, 31, rot + Math.PI / p)}" fill="none" stroke="#DBABBB" stroke-width=".9" stroke-linejoin="round"/>` : `<circle cx="60" cy="60" r="29" fill="none" stroke="#DBABBB" stroke-width=".9" stroke-dasharray="1 3" stroke-linecap="round"/>`}
-    </g>
-    <circle cx="60" cy="60" r="21" fill="#FFFDFE" stroke="#29313A" stroke-opacity=".18" stroke-width="1.2"/>
-    <circle cx="${gx}" cy="${gy}" r="4" fill="#F2C94C" stroke="#FFFDFE" stroke-width="1.5"/>
-    <svg x="47" y="47" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#29313A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${em(t.spec).replace(/class="a"/g, 'stroke="#C98BA2"')}</svg>
-  </svg>`;
-}
+const seal = t => `<div class="doc" aria-hidden="true"><span class="band"></span><span class="emb">${icon(t.spec)}</span><span class="dt">ملف الإنجاز</span><span class="ln"></span><span class="ln s"></span><span class="yr">١٤٤٨هـ</span></div>`;
 
 const ARROW = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:2"><path d="M16 16 8 8M8 15.5V8h7.5"/></svg>';
 const folder = (t, i) => `<li style="--i:${i}"><article class="folder">
