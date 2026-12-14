@@ -56,7 +56,7 @@
 @keyframes f3{50%{translate:-4px 5px}}@keyframes f2{50%{translate:3px -4px}}@keyframes f1{50%{translate:-3px 3px}}}
 
 /* ===== the two entrances ===== */
-.g-entries{padding-block:clamp(64px,10vh,110px) clamp(70px,11vh,120px);background:#fff}
+.g-entries{padding-block:clamp(64px,10vh,110px) clamp(70px,11vh,120px);background:var(--sheet)}
 .g-entries .shrow{margin-bottom:clamp(30px,5vh,52px)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,3.4vw,56px)}
 @media(max-width:900px){.pair{grid-template-columns:1fr}}
@@ -192,6 +192,18 @@
   </div>
 </section>
 
+<!-- مجتمعنا التعليمي بالأرقام (محسوبة من ملفات البيانات) -->
+<section class="sec white" aria-labelledby="h-num">
+  <div class="wrap">
+    <div class="shrow"><div><p class="eyebrow rv"><span class="no">٠٤</span>مجتمعنا التعليمي بالأرقام</p><h2 class="h2 rv" id="h-num" style="--d:1">مجتمعنا التعليمي بالأرقام</h2></div></div>
+    <div class="ledger rv" style="--d:2;--cols:3">
+      <div class="cell"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path class="a" d="m9 13.4 2.1 2.1 4-4.2"/></svg><span class="k">معلمات القسم الابتدائي</span><span class="v"><b id="nP" data-to="0">٠</b><span id="nPw"></span></span></div>
+      <div class="cell"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path class="a" d="m9 13.4 2.1 2.1 4-4.2"/></svg><span class="k">معلمات رياض الأطفال</span><span class="v"><b id="nK" data-to="0">٠</b><span id="nKw"></span></span></div>
+      <div class="cell"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17"/><path class="a" d="M8 3v4M16 3v4"/></svg><span class="k">العام الدراسي</span><span class="v"><b data-to="1448" data-from="1400" data-suffix="هـ">١٤٤٨هـ</b></span></div>
+    </div>
+  </div>
+</section>
+
 <section class="g-entries" aria-labelledby="pick">
   <div class="wrap">
     <div class="shrow"><div><p class="eyebrow rv">المراحل التعليمية</p><h2 class="h2 rv" id="pick" style="--d:1">اختاري المرحلة لاستعراض ملفاتها</h2></div></div>
@@ -223,18 +235,6 @@
     </div>
   </div>
 </section>
-<!-- مجتمعنا التعليمي بالأرقام (محسوبة من ملفات البيانات) -->
-<section class="sec tint" aria-labelledby="h-num">
-  <div class="wrap">
-    <div class="shrow"><div><p class="eyebrow rv"><span class="no">٠٤</span>مجتمعنا التعليمي بالأرقام</p><h2 class="h2 rv" id="h-num" style="--d:1">مجتمعنا التعليمي بالأرقام</h2></div></div>
-    <div class="ledger rv" style="--d:2;--cols:3">
-      <div class="cell"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path class="a" d="m9 13.4 2.1 2.1 4-4.2"/></svg><span class="k">معلمات القسم الابتدائي</span><span class="v"><b id="nP" data-to="0">٠</b><span id="nPw"></span></span></div>
-      <div class="cell"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path class="a" d="m9 13.4 2.1 2.1 4-4.2"/></svg><span class="k">معلمات رياض الأطفال</span><span class="v"><b id="nK" data-to="0">٠</b><span id="nKw"></span></span></div>
-      <div class="cell"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17"/><path class="a" d="M8 3v4M16 3v4"/></svg><span class="k">العام الدراسي</span><span class="v"><b data-to="1448" data-from="1400" data-suffix="هـ">١٤٤٨هـ</b></span></div>
-    </div>
-  </div>
-</section>
-
 <!-- ٧. كلمة تقدير -->
 <section class="sec white" aria-labelledby="h-thanks">
   <div class="wrap">
