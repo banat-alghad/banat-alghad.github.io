@@ -6,7 +6,7 @@
  * - desc:   العبارة التعريفية.
  * - url:    رابط المنصة. اتركيه فارغًا "" لتظهر البطاقة بحالة «قريبًا».
  * - cta:    نص زر البطاقة (اختياري، الافتراضي «انتقل إلى المنصة»).
- * - icon:   اسم الرمز من: growth | spark | trophy | plan | school
+ * - icon:   اسم الرمز من: growth | spark | trophy | plan | visit | school
  * ترتيب العناصر هنا هو ترتيب ظهور البطاقات في الصفحة.
  */
 window.PORTAL_PLATFORMS = [
@@ -37,6 +37,13 @@ window.PORTAL_PLATFORMS = [
     desc: "نترجم الرؤية إلى برامج، ونتابع التنفيذ نحو الأهداف.",
     url: "https://banat-alghad.github.io/plan/",
     icon: "plan"
+  },
+  {
+    id: "external-evaluation",
+    name: "التقويم الخارجي",
+    desc: "نعرّف بخطتنا وأولوياتنا وبرامجنا لفريق التقويم الخارجي.",
+    url: "https://banat-alghad.github.io/evaluation/",
+    icon: "visit"
   },
   {
     id: "school-site",
