@@ -7,6 +7,8 @@
 const X = window.XP = {};
 const G = window.gsap, ST = window.ScrollTrigger;
 if (G && ST) G.registerPlugin(ST);
+// تجاهل تغيّر ارتفاع الشاشة حين يظهر شريط عنوان الجوال ويختفي (كان يعيد حساب المشاهد المثبتة فتقفز الصفحة)
+if (ST) ST.config({ ignoreMobileResize: true });
 const RM = matchMedia("(prefers-reduced-motion: reduce)");
 const MO = () => !RM.matches && !!(G && ST);
 const WIDE = () => innerWidth >= 900;
@@ -478,7 +480,7 @@ function setupNumbers(mo) {
   const activate = i => { if (i === act) return; act = i; ps.forEach((p, j) => { p.classList.toggle("on", j === i); p.classList.toggle("past", j < i); }); steps.forEach((s, j) => s.classList.toggle("on", j <= i)); countUp(ps[i].querySelector(".x-big")); };
   if (!mo) { ps.forEach(p => p.classList.add("on")); return; }
   stage.classList.add("pinned");
-  ST.create({ trigger: stage, start: "top top", end: () => "+=" + innerHeight * (ps.length - .2), pin: true, onUpdate: s => activate(Math.min(ps.length - 1, Math.floor(s.progress * ps.length * .999))), onEnter: () => activate(Math.max(act, 0)) });
+  ST.create({ trigger: stage, start: "top top", end: () => "+=" + innerHeight * (ps.length - .2), pin: true, anticipatePin: 1, onUpdate: s => activate(Math.min(ps.length - 1, Math.floor(s.progress * ps.length * .999))), onEnter: () => activate(Math.max(act, 0)) });
   activate(0); act = 0;
   ps[0].classList.add("on");
 }
@@ -514,9 +516,8 @@ function setupGallery(mo) {
   if (mo && WIDE()) {
     sec.classList.add("pinned");
     const dist = () => Math.max(0, track.scrollWidth - pin.clientWidth + 48);
-    const skew = G.quickTo(cvs, "skewX", { duration: .5, ease: "power3" });
-    const tw = G.to(track, { x: () => dist(), ease: "none", scrollTrigger: { trigger: pin, start: "top top", end: () => "+=" + dist(), pin: true, scrub: .8, invalidateOnRefresh: true,
-      onUpdate: s => { bar.style.transform = `scaleX(${s.progress})`; setCount(Math.round(s.progress * (cvs.length - 1))); skew(G.utils.clamp(-1.2, 1.2, s.getVelocity() / -1600)); } } });
+    const tw = G.to(track, { x: () => dist(), ease: "none", scrollTrigger: { trigger: pin, start: "top top", end: () => "+=" + dist(), pin: true, anticipatePin: 1, scrub: .8, invalidateOnRefresh: true,
+      onUpdate: s => { bar.style.transform = `scaleX(${s.progress})`; setCount(Math.round(s.progress * (cvs.length - 1))); } } });
     gal = { st: tw.scrollTrigger, dist, cvs, track };
   } else {
     sec.classList.add("native");
@@ -543,7 +544,7 @@ function setupYear(mo) {
     G.fromTo(inn.querySelector(".x-mo-h h3"), { yPercent: 60 * dir, opacity: 0, clipPath: "inset(0 0 100% 0)" }, { yPercent: 0, opacity: 1, clipPath: "inset(0 0 0% 0)", duration: .7, ease: "power3.out" });
     G.from(inn.querySelectorAll(".x-day"), { x: -40 * dir, opacity: 0, duration: .55, stagger: .05, ease: "power2.out" });
   };
-  ST.create({ trigger: stage, start: "top top", end: () => "+=" + innerHeight * Y.length * .55, pin: true,
+  ST.create({ trigger: stage, start: "top top", end: () => "+=" + innerHeight * Y.length * .55, pin: true, anticipatePin: 1,
     onUpdate: s => { curEl.style.setProperty("--x", (s.progress * 100).toFixed(2)); show(Math.min(Y.length - 1, Math.floor(s.progress * Y.length * .999))); } });
   show(0);
 }
@@ -598,7 +599,7 @@ function goScene(id, smooth) {
 }
 let ticking = false;
 addEventListener("scroll", () => { if (ticking || admin) return; ticking = true; requestAnimationFrame(() => { ticking = false; const p = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight); document.getElementById("xProg").style.transform = `scaleX(${p})`; nav.classList.toggle("solid", scrollY > 40); }); }, { passive: true });
-let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (admin || !built) return; const wasPinned = !!(gal && !gal.native), nowPinned = MO() && WIDE(); if (wasPinned !== nowPinned) { const y = scrollY; build(); scrollTo(0, y); } else { X._drawFlow && X._drawFlow(); X._drawChain && X._drawChain(); ST && ST.refresh(); } }, 200); });
+let rz, lastW = innerWidth; addEventListener("resize", () => { if (innerWidth === lastW && matchMedia("(pointer:coarse)").matches) return; lastW = innerWidth; clearTimeout(rz); rz = setTimeout(() => { if (admin || !built) return; const wasPinned = !!(gal && !gal.native), nowPinned = MO() && WIDE(); if (wasPinned !== nowPinned) { const y = scrollY; build(); scrollTo(0, y); } else { X._drawFlow && X._drawFlow(); X._drawChain && X._drawChain(); ST && ST.refresh(); } }, 200); });
 RM.addEventListener?.("change", () => { if (!admin && built) build(); });
 
 function toggleIndex(open) {
