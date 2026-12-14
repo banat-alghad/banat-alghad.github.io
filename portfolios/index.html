@@ -7,12 +7,12 @@
 <meta name="description" content="مساحة رقمية تجمع مسيرة العطاء والإنجاز المهني لمعلمات مدارس بنات الغد الأهلية — القسم الابتدائي وقسم رياض الأطفال، العام الدراسي ١٤٤٨هـ.">
 <meta name="theme-color" content="#C7A0BB">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <style>
 /* ===== gateway: a portfolio laid open on the desk, then two covers to choose from ===== */
 .g-hero{position:relative;overflow:hidden;background:#fff;border-bottom:1px solid var(--rule)}
 /* ledger paper: hairlines that fade out, and a double margin rule */
-.g-hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 37px,rgba(142,90,124,.055) 37px 38px);-webkit-mask:radial-gradient(120% 90% at 30% 40%,#000 20%,transparent 75%);mask:radial-gradient(120% 90% at 30% 40%,#000 20%,transparent 75%);pointer-events:none}
+.g-hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 37px,rgba(158,82,114,.055) 37px 38px);-webkit-mask:radial-gradient(120% 90% at 30% 40%,#000 20%,transparent 75%);mask:radial-gradient(120% 90% at 30% 40%,#000 20%,transparent 75%);pointer-events:none}
 .g-hero::after{content:"";position:absolute;top:0;bottom:0;right:clamp(14px,2.4vw,40px);width:5px;border-inline:1px solid rgba(199,160,187,.55);pointer-events:none}
 .g-hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,90px);align-items:center;padding-block:clamp(30px,5vh,64px) clamp(40px,6vh,72px)}
 @media(max-width:900px){.g-hero .wrap{grid-template-columns:1fr}.stackart{width:min(88%,420px)!important}}
@@ -31,7 +31,7 @@
 .ly{position:absolute;inset:6% 10% 4% 6%;border-radius:18px;border:1px solid var(--rule);transition:transform 900ms var(--ease-out)}
 .ly.l3{background:linear-gradient(160deg,#EFDCE7,#E6CCDB);transform:translate(calc(-26px + var(--px) * -14px),calc(20px + var(--py) * -10px)) rotate(-7deg)}
 .ly.l2{background:linear-gradient(160deg,#F5E8F0,#EDD9E5);transform:translate(calc(-12px + var(--px) * -8px),calc(9px + var(--py) * -6px)) rotate(-3deg)}
-.ly.l1{background:#fff;box-shadow:0 2px 4px rgba(43,34,40,.04),0 40px 70px -40px rgba(142,90,124,.55);transform:translate(calc(var(--px) * 6px),calc(var(--py) * 4px));padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;gap:clamp(10px,1.6vh,16px)}
+.ly.l1{background:#fff;box-shadow:0 2px 4px rgba(43,34,40,.04),0 40px 70px -40px rgba(158,82,114,.55);transform:translate(calc(var(--px) * 6px),calc(var(--py) * 4px));padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;gap:clamp(10px,1.6vh,16px)}
 .ly.l1::before{content:"";position:absolute;inset:12px;border:1px solid var(--rule);border-radius:10px;pointer-events:none}
 .ly .lh{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:3px double var(--rule)}
 .ly .lt{font-weight:600;color:var(--deep);font-size:clamp(14px,1.05vw,17px)}
@@ -56,7 +56,7 @@
 @keyframes f3{50%{translate:-4px 5px}}@keyframes f2{50%{translate:3px -4px}}@keyframes f1{50%{translate:-3px 3px}}}
 
 /* ===== the two entrances ===== */
-.g-entries{padding-block:clamp(44px,7vh,84px) clamp(70px,11vh,120px);background:linear-gradient(180deg,var(--ground),#fff)}
+.g-entries{padding-block:clamp(64px,10vh,110px) clamp(70px,11vh,120px);background:#fff}
 .g-entries .shrow{margin-bottom:clamp(30px,5vh,52px)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,3.4vw,56px)}
 @media(max-width:900px){.pair{grid-template-columns:1fr}}
@@ -72,41 +72,41 @@
 .entry .dtab b{font-variant-numeric:tabular-nums;font-weight:500;opacity:.8}
 /* the cover */
 .cover{position:relative;display:flex;flex-direction:column;height:100%;min-height:inherit;border-radius:6px 26px 26px 6px;padding:clamp(26px,3.2vw,46px) clamp(26px,3.4vw,50px) clamp(24px,3vw,40px) clamp(30px,3.6vw,54px);overflow:hidden;transform-origin:100% 50%;transition:transform 640ms var(--ease-out),box-shadow 640ms ease}
-.e-pri .cover{background:#A06D8F;color:#fff;box-shadow:0 2px 4px rgba(43,34,40,.08),0 44px 80px -46px rgba(142,90,124,.9)}
-.e-kg .cover{background:#F1E1EA;color:var(--ink);box-shadow:0 2px 4px rgba(43,34,40,.05),0 44px 80px -46px rgba(143,95,128,.75)}
+.e-pri .cover{background:#A85F7E;color:#fff;box-shadow:0 2px 4px rgba(43,34,40,.08),0 44px 80px -46px rgba(158,82,114,.9)}
+.e-kg .cover{background:#F1E1EA;color:var(--ink);box-shadow:0 2px 4px rgba(43,34,40,.05),0 44px 80px -46px rgba(158,82,114,.75)}
 /* cover texture: fine linen + a pressed frame */
 .cover::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 5px);pointer-events:none}
-.e-kg .cover::before{background:repeating-linear-gradient(90deg,rgba(143,95,128,.045) 0 1px,transparent 1px 4px),repeating-linear-gradient(0deg,rgba(143,95,128,.035) 0 1px,transparent 1px 5px)}
+.e-kg .cover::before{background:repeating-linear-gradient(90deg,rgba(158,82,114,.045) 0 1px,transparent 1px 4px),repeating-linear-gradient(0deg,rgba(158,82,114,.035) 0 1px,transparent 1px 5px)}
 .cover::after{content:"";position:absolute;inset:16px calc(clamp(26px,2.4vw,36px) + 12px) 16px 16px;border:1px solid rgba(255,255,255,.22);border-radius:4px 16px 16px 4px;pointer-events:none}
-.e-kg .cover::after{border-color:rgba(143,95,128,.35)}
+.e-kg .cover::after{border-color:rgba(158,82,114,.35)}
 /* spine on the binding edge (right, RTL) */
 .spine{position:absolute;top:0;bottom:0;right:0;width:clamp(26px,2.4vw,36px);border-radius:0 26px 26px 0}
-.e-pri .spine{background:linear-gradient(90deg,#8E5A7C,#7E4D6D)}
-.e-kg .spine{background:linear-gradient(90deg,#C7A0BB,#B88DAA)}
+.e-pri .spine{background:linear-gradient(90deg,#9E5272,#874866)}
+.e-kg .spine{background:linear-gradient(90deg,#C7A0BB,#C88AA5)}
 .spine::before{content:"";position:absolute;top:22px;bottom:22px;left:9px;border-left:1.5px dashed rgba(255,255,255,.35)}
 .e-kg .spine::before{border-color:rgba(255,255,255,.7)}
 .cover>*:not(.spine){position:relative;margin-inline-start:clamp(26px,2.4vw,36px)}
 .ctop{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13.5px}
 .ctop .no{font-size:clamp(40px,3.6vw,64px);font-weight:400;line-height:1;font-variant-numeric:tabular-nums}
-.e-pri .ctop .no{color:#F3DCE9}.e-kg .ctop .no{color:#8F5F80}
+.e-pri .ctop .no{color:#F3DCE9}.e-kg .ctop .no{color:#9E5272}
 .ctop .lbl{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:8px}
 .e-pri .ctop .lbl{border:1px solid rgba(255,255,255,.28);color:rgba(255,255,255,.88)}
-.e-kg .ctop .lbl{border:1px solid rgba(143,95,128,.35);color:#6E4E63}
+.e-kg .ctop .lbl{border:1px solid rgba(158,82,114,.35);color:#7A5466}
 .plate{display:block;margin-top:auto;padding-top:clamp(26px,4vh,46px)}
 .plate .k{display:block;font-size:14px;margin-bottom:6px}
-.e-pri .plate .k{color:#F3DCE9}.e-kg .plate .k{color:#8F5F80}
+.e-pri .plate .k{color:#F3DCE9}.e-kg .plate .k{color:#9E5272}
 .plate h2{font-size:clamp(32px,3.3vw,56px);line-height:1.22;font-weight:700;color:inherit}
 .plate .d{display:block;margin:clamp(12px,1.8vh,18px) 0 0;max-width:42ch;font-size:clamp(16px,1.05vw,19px);line-height:1.9}
 .e-pri .plate .d{color:rgba(255,255,255,.86)}.e-kg .plate .d{color:#4F3F4A}
 .cover .sig{display:block;width:min(56%,260px);height:42px;margin-top:clamp(14px,2.2vh,22px)}
-.e-pri .cover .sig path{stroke:#F3DCE9}.e-kg .cover .sig path{stroke:#8F5F80}
+.e-pri .cover .sig path{stroke:#F3DCE9}.e-kg .cover .sig path{stroke:#9E5272}
 .cfoot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:clamp(16px,2.6vh,26px);padding-top:clamp(14px,2vh,20px)}
-.e-pri .cfoot{border-top:1px solid rgba(255,255,255,.18)}.e-kg .cfoot{border-top:1px solid rgba(143,95,128,.25)}
+.e-pri .cfoot{border-top:1px solid rgba(255,255,255,.18)}.e-kg .cfoot{border-top:1px solid rgba(158,82,114,.25)}
 .go{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 22px;border-radius:13px;font-size:clamp(15px,1vw,17px);font-weight:600;transition:gap 320ms var(--ease-out),box-shadow 260ms ease}
-.e-pri .go{background:#fff;color:#7E4D6D}.e-kg .go{background:#A06D8F;color:#fff}
+.e-pri .go{background:#fff;color:#874866}.e-kg .go{background:#A85F7E;color:#fff}
 .go svg{width:18px;height:18px;transition:transform 320ms var(--ease-out)}
 .meta{font-size:14px;font-variant-numeric:tabular-nums}
-.e-pri .meta{color:rgba(255,255,255,.85)}.e-kg .meta{color:#6E4E63}
+.e-pri .meta{color:rgba(255,255,255,.85)}.e-kg .meta{color:#7A5466}
 /* opening */
 @media(hover:hover) and (pointer:fine){
 .entry:hover .cover{transform:translateX(-14px) rotate(-1.3deg)}
@@ -157,6 +157,41 @@
   </div>
 </section>
 
+<!-- ٢. المقدمة -->
+<section class="sec tint" aria-labelledby="h-intro">
+  <div class="wrap intro">
+    <div class="side"><p class="eyebrow rv"><span class="no">٠١</span>المقدمة</p><h2 class="h2 rv" id="h-intro" style="--d:1">المقدمة</h2></div>
+    <div>
+      <p class="p1 rv">في روضة مدارس بنات الغد الأهلية، نؤمن بأن السنوات الأولى من حياة الطفل تشكّل الأساس الذي تُبنى عليه شخصيته ومهاراته واتجاهاته نحو التعلّم، وأن لمعلمة الطفولة المبكرة دورًا محوريًا في إثراء تجاربه وتنمية قدراته واكتشاف إمكاناته.</p>
+      <p class="p2 rv" style="--d:1">ومن هذا المنطلق، تأتي هذه المساحة الرقمية لتوثّق جهود معلماتنا، وتُبرز إبداعاتهنّ وممارساتهنّ التربوية، وما يقدمنه من خبرات تعليمية ثرية تسهم في توفير بيئة تربوية آمنة ومحفّزة، تدعم النمو المتكامل للأطفال وتغرس فيهم حب الاستطلاع والتعلّم.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ٣. نبذة عن ملفات الإنجاز -->
+<section class="sec white" aria-labelledby="h-about">
+  <div class="wrap">
+    <div class="docsheet rv">
+      <h2 class="dtab" id="h-about">نبذة عن ملفات الإنجاز</h2>
+      <p>ملف الإنجاز المهني لمعلمة رياض الأطفال سجلٌّ توثيقي متجدّد، يعكس مسيرتها المهنية والتربوية خلال العام الدراسي، ويُبرز جهودها في تصميم الخبرات التعليمية، وتهيئة بيئات التعلّم، ومتابعة نمو الأطفال، وتنمية مهاراتهم، وتعزيز الشراكة مع الأسرة، بما يدعم جودة التعليم في مرحلة الطفولة المبكرة.</p>
+      <svg class="sig rv" viewBox="0 0 200 40" aria-hidden="true"><path pathLength="1" d="M4 28c12 0 16-14 28-14 9 0 6 13 15 13 11 0 14-16 26-16 8 0 6 11 15 11 12 0 20-8 32-8 16 0 26 6 44 4s22-4 32-3"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ٤. أهدافنا -->
+<section class="sec tint" aria-labelledby="h-goals">
+  <div class="wrap">
+    <div class="shrow"><div><p class="eyebrow rv"><span class="no">٠٣</span>أهدافنا</p><h2 class="h2 rv" id="h-goals" style="--d:1">أهدافنا</h2></div></div>
+    <div class="goals">
+      <article class="goal rv" style="--d:0"><span class="gt">٠١</span><span class="gi"><svg class="ic" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M7 3.5h7l4.5 4.5v12.5H7z"/><path class="a" d="M14 3.5V8h4.5M9.6 14.2l2 2 3.6-3.8"/></svg></span><h3>توثيق الإنجازات التربوية</h3><p>إبراز جهود المعلمات وممارساتهنّ التربوية وتوثيق تجاربهنّ التعليمية بصورة منظّمة ومستدامة.</p></article>
+      <article class="goal rv" style="--d:1"><span class="gt">٠٢</span><span class="gi"><svg class="ic" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 20h16"/><path d="M6.5 16v-3M11 16v-6M15.5 16V8"/><path class="a" d="M5 9.5l5-4.5 3.5 3 5.5-5M15.5 3H19v3.5"/></svg></span><h3>تعزيز النمو المهني</h3><p>دعم التطوير المستمر وتنمية الكفايات المهنية المتخصصة في مجال الطفولة المبكرة.</p></article>
+      <article class="goal rv" style="--d:2"><span class="gt">٠٣</span><span class="gi"><svg class="ic" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.8"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.8"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.8"/><path class="a" d="M16.75 13.5v6.5M13.5 16.75H20"/></svg></span><h3>إثراء بيئات التعلّم</h3><p>تشجيع الممارسات التربوية المبتكرة التي تعزّز التعلّم من خلال اللعب والاستكشاف والتجربة.</p></article>
+      <article class="goal rv" style="--d:3"><span class="gt">٠٤</span><span class="gi"><svg class="ic" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M12 3.5v17M3.5 12h17"/><path class="a" d="M9.5 12a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0"/></svg></span><h3>دعم النمو المتكامل للطفل</h3><p>تطوير الممارسات التعليمية التي تراعي خصائص النمو والفروق الفردية وتدعم الجوانب المعرفية واللغوية والحركية والاجتماعية والانفعالية للأطفال.</p></article>
+    </div>
+  </div>
+</section>
+
 <section class="g-entries" aria-labelledby="pick">
   <div class="wrap">
     <div class="shrow"><div><p class="eyebrow rv">المراحل التعليمية</p><h2 class="h2 rv" id="pick" style="--d:1">اختاري المرحلة لاستعراض ملفاتها</h2></div></div>
@@ -188,43 +223,8 @@
     </div>
   </div>
 </section>
-<!-- ٢. المقدمة -->
-<section class="sec tint" aria-labelledby="h-intro">
-  <div class="wrap intro">
-    <div class="side"><p class="eyebrow rv"><span class="no">٠١</span>المقدمة</p><h2 class="h2 rv" id="h-intro" style="--d:1">المقدمة</h2></div>
-    <div>
-      <p class="p1 rv">في روضة مدارس بنات الغد الأهلية، نؤمن بأن السنوات الأولى من حياة الطفل تشكّل الأساس الذي تُبنى عليه شخصيته ومهاراته واتجاهاته نحو التعلّم، وأن لمعلمة الطفولة المبكرة دورًا محوريًا في إثراء تجاربه وتنمية قدراته واكتشاف إمكاناته.</p>
-      <p class="p2 rv" style="--d:1">ومن هذا المنطلق، تأتي هذه المساحة الرقمية لتوثّق جهود معلماتنا، وتُبرز إبداعاتهنّ وممارساتهنّ التربوية، وما يقدمنه من خبرات تعليمية ثرية تسهم في توفير بيئة تربوية آمنة ومحفّزة، تدعم النمو المتكامل للأطفال وتغرس فيهم حب الاستطلاع والتعلّم.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ٣. نبذة عن ملفات الإنجاز -->
-<section class="sec white" aria-labelledby="h-about">
-  <div class="wrap">
-    <div class="docsheet rv">
-      <h2 class="dtab" id="h-about">نبذة عن ملفات الإنجاز</h2>
-      <p>ملف الإنجاز المهني لمعلمة رياض الأطفال سجلٌّ توثيقي متجدّد، يعكس مسيرتها المهنية والتربوية خلال العام الدراسي، ويُبرز جهودها في تصميم الخبرات التعليمية، وتهيئة بيئات التعلّم، ومتابعة نمو الأطفال، وتنمية مهاراتهم، وتعزيز الشراكة مع الأسرة، بما يدعم جودة التعليم في مرحلة الطفولة المبكرة.</p>
-      <svg class="sig rv" viewBox="0 0 200 40" aria-hidden="true"><path pathLength="1" d="M4 28c12 0 16-14 28-14 9 0 6 13 15 13 11 0 14-16 26-16 8 0 6 11 15 11 12 0 20-8 32-8 16 0 26 6 44 4s22-4 32-3"/></svg>
-    </div>
-  </div>
-</section>
-
-<!-- ٤. أهدافنا -->
-<section class="sec tint" aria-labelledby="h-goals">
-  <div class="wrap">
-    <div class="shrow"><div><p class="eyebrow rv"><span class="no">٠٣</span>أهدافنا</p><h2 class="h2 rv" id="h-goals" style="--d:1">أهدافنا</h2></div></div>
-    <div class="goals">
-      <article class="goal rv" style="--d:0"><span class="gt">٠١</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4.5 4.5v12.5H7z"/><path class="a" d="M14 3.5V8h4.5M9.6 14.2l2 2 3.6-3.8"/></svg><h3>توثيق الإنجازات التربوية</h3><p>إبراز جهود المعلمات وممارساتهنّ التربوية وتوثيق تجاربهنّ التعليمية بصورة منظّمة ومستدامة.</p></article>
-      <article class="goal rv" style="--d:1"><span class="gt">٠٢</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M6.5 16v-3M11 16v-6M15.5 16V8"/><path class="a" d="M5 9.5l5-4.5 3.5 3 5.5-5M15.5 3H19v3.5"/></svg><h3>تعزيز النمو المهني</h3><p>دعم التطوير المستمر وتنمية الكفايات المهنية المتخصصة في مجال الطفولة المبكرة.</p></article>
-      <article class="goal rv" style="--d:2"><span class="gt">٠٣</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.8"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.8"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.8"/><path class="a" d="M16.75 13.5v6.5M13.5 16.75H20"/></svg><h3>إثراء بيئات التعلّم</h3><p>تشجيع الممارسات التربوية المبتكرة التي تعزّز التعلّم من خلال اللعب والاستكشاف والتجربة.</p></article>
-      <article class="goal rv" style="--d:3"><span class="gt">٠٤</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M12 3.5v17M3.5 12h17"/><path class="a" d="M9.5 12a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0"/></svg><h3>دعم النمو المتكامل للطفل</h3><p>تطوير الممارسات التعليمية التي تراعي خصائص النمو والفروق الفردية وتدعم الجوانب المعرفية واللغوية والحركية والاجتماعية والانفعالية للأطفال.</p></article>
-    </div>
-  </div>
-</section>
-
 <!-- مجتمعنا التعليمي بالأرقام (محسوبة من ملفات البيانات) -->
-<section class="sec white" aria-labelledby="h-num">
+<section class="sec tint" aria-labelledby="h-num">
   <div class="wrap">
     <div class="shrow"><div><p class="eyebrow rv"><span class="no">٠٤</span>مجتمعنا التعليمي بالأرقام</p><h2 class="h2 rv" id="h-num" style="--d:1">مجتمعنا التعليمي بالأرقام</h2></div></div>
     <div class="ledger rv" style="--d:2;--cols:3">
@@ -236,7 +236,7 @@
 </section>
 
 <!-- ٧. كلمة تقدير -->
-<section class="sec tint" aria-labelledby="h-thanks">
+<section class="sec white" aria-labelledby="h-thanks">
   <div class="wrap">
     <div class="letter rv"><div class="lc">
       <h2 id="h-thanks">إلى معلماتنا…</h2>
@@ -251,9 +251,9 @@
 <footer class="foot"><div class="fin"><div class="fb"><img src="assets/logo.png" alt="شعار مدارس بنات الغد الأهلية"><div><b>مدارس بنات الغد الأهلية</b><span>عرعر | منطقة الحدود الشمالية</span></div></div><span class="fl"><a href="primary/">القسم الابتدائي</a><a href="kindergarten/">رياض الأطفال</a><a href="../">بوابة الغد</a><span>جميع الحقوق محفوظة © ١٤٤٨هـ</span></span></div></footer>
 <button class="totop" id="totop" type="button" aria-label="العودة إلى أعلى الصفحة"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:2"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 
-<script src="data/primary.js"></script>
-<script src="data/kindergarten.js"></script>
-<script src="assets/site.js"></script>
+<script src="data/primary.js?v=4"></script>
+<script src="data/kindergarten.js?v=4"></script>
+<script src="assets/site.js?v=4"></script>
 <script>
 (() => {
 const {$, AR, teachersWord, reduce} = BG;
