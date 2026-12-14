@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* IDEA  a cabinet of portfolio folders. Every teacher gets her own seal (بصمة): a rosette generated from her name,
+/* IDEA  a cabinet of portfolio folders. Every teacher gets her own seal (بصمة): a geometric stamp generated from her name,
          so no two are alike, with her subject's emblem at its heart. Folders open a little when you reach for them.
    COLOUR same approved palette as /evaluation; one warm gold dot per seal, echoing the cover. */
 :root{
@@ -145,7 +145,7 @@ svg.ic .a{stroke:var(--draw)}
 @media(hover:hover) and (pointer:fine){
 .folder:hover .body,.folder:focus-within .body{translate:0 -4px;border-color:var(--draw);box-shadow:0 22px 44px -26px rgba(41,49,58,.38)}
 .folder:hover .paper,.folder:focus-within .paper{translate:0 -16px}
-.folder:hover .petals,.folder:focus-within .petals{transform:rotate(24deg)}
+.folder:hover .petals,.folder:focus-within .petals{transform:rotate(22.5deg)}
 .folder:hover .ring2,.folder:focus-within .ring2{transform:rotate(-40deg)}
 .open:hover{border-color:var(--draw);box-shadow:0 10px 22px -14px rgba(41,49,58,.35)}.open:hover svg{transform:translate(-2px,-2px)}}
 .empty{grid-column:1/-1;padding:28px;text-align:center;border:1px dashed var(--rule);border-radius:20px;background:var(--sheet)}
@@ -153,7 +153,7 @@ svg.ic .a{stroke:var(--draw)}
 .reveal .folder{animation:drop 620ms var(--ease-out) both;animation-delay:calc(var(--i) * 40ms)}
 @keyframes drop{from{opacity:0;translate:0 16px}}
 .reveal .seal .petals{animation:bloom 1100ms var(--ease-out) both;animation-delay:calc(var(--i) * 40ms + 150ms)}
-@keyframes bloom{from{transform:rotate(-50deg) scale(.6);opacity:0}}
+@keyframes bloom{from{transform:rotate(-30deg) scale(.85);opacity:0}}
 .arc.a1,.arc.a2{stroke-dasharray:1;stroke-dashoffset:1}
 .arc.a1{animation:draw 820ms 80ms var(--ease-io) forwards}
 .arc.a2{animation:draw 820ms 260ms var(--ease-io) forwards}
@@ -286,26 +286,31 @@ const BOOK = '<path d="M12 6.5C10 5 7 4.6 4 5v13.5c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-
 const em = s => EMBLEMS[s] || BOOK;
 const icon = (s, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${em(s)}</svg>`;
 
-/* the seal: a rosette generated from the teacher's name. Same name, same seal; no two alike. */
+/* the seal: a geometric emblem in the manner of an official stamp, generated from the teacher's name.
+   Same name, same seal; star order, rotation, bezel and inner frame vary, so no two are alike. */
 const hash = s => { let h = 2166136261; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+const P = (r, a) => [(60 + r * Math.cos(a)).toFixed(2), (60 + r * Math.sin(a)).toFixed(2)];
+function star(p, q, r, rot) { let d = ''; for (let i = 0; i < p; i++) { const [x, y] = P(r, rot + (i * q % p) * 2 * Math.PI / p); d += (i ? 'L' : 'M') + x + ' ' + y; } return d + 'Z'; }
+function poly(p, r, rot) { let d = ''; for (let i = 0; i < p; i++) { const [x, y] = P(r, rot + i * 2 * Math.PI / p); d += (i ? 'L' : 'M') + x + ' ' + y; } return d + 'Z'; }
 function seal(t) {
-  const h = hash(t.name), n = 6 + h % 7, rot = (h >>> 4) % 360, rx = 6 + (h >>> 9) % 6, ry = 17 + (h >>> 12) % 7;
-  const n2 = 10 + (h >>> 15) % 10, dash = ['2 5', '1 4', '6 4', '0.1 6'][(h >>> 19) % 4], g = ((h >>> 22) % 360) * Math.PI / 180;
-  const style = (h >>> 27) % 3; // 0 soft petals, 1 outlined petals, 2 double petals
-  let petals = '';
-  for (let i = 0; i < n; i++) {
-    const a = rot + i * 360 / n;
-    petals += `<ellipse cx="60" cy="${60 - ry - 9}" rx="${rx}" ry="${ry}" transform="rotate(${a.toFixed(1)} 60 60)" fill="${style === 1 ? '#FFFDFE' : '#F5E5EB'}" stroke="#DBABBB" stroke-width=".9"/>`;
-    if (style === 2) petals += `<ellipse cx="60" cy="${60 - ry * .55 - 9}" rx="${(rx * .45).toFixed(1)}" ry="${(ry * .5).toFixed(1)}" transform="rotate(${(a + 180 / n).toFixed(1)} 60 60)" fill="#FFFDFE" stroke="#ECD4DF" stroke-width=".8"/>`;
-  }
-  let ticks = '';
-  for (let i = 0; i < n2; i++) { const a = (i / n2) * Math.PI * 2; ticks += `<circle cx="${(60 + 54 * Math.cos(a)).toFixed(1)}" cy="${(60 + 54 * Math.sin(a)).toFixed(1)}" r="1.1" fill="#DBABBB"/>`; }
+  const h = hash(t.name);
+  const p = [8, 10, 12, 16, 8, 12][h % 6], q = p >= 12 ? 5 : 3, /* coprime with p so the star is drawn in one stroke */ rot = ((h >>> 3) % 90) * Math.PI / 180;
+  const inner = [4, 6, 8, 0][(h >>> 8) % 4], ticks = [36, 48, 60, 72][(h >>> 11) % 4], every = [3, 4, 6][(h >>> 14) % 3];
+  const ringDash = ['', '1 3.5', '4 3'][(h >>> 17) % 3], g = ((h >>> 20) % 360) * Math.PI / 180, double = (h >>> 29) & 1;
+  let tk = '';
+  for (let i = 0; i < ticks; i++) { const a = i * 2 * Math.PI / ticks, long = i % every === 0; const [x1, y1] = P(long ? 49 : 51, a), [x2, y2] = P(54, a); tk += `M${x1} ${y1}L${x2} ${y2}`; }
+  const [gx, gy] = P(58, g);
   return `<svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
     <circle cx="60" cy="60" r="58" fill="#FFFDFE" stroke="#ECD4DF"/>
-    <g class="ring2"><circle cx="60" cy="60" r="49" fill="none" stroke="#DBABBB" stroke-width="1" stroke-dasharray="${dash}" stroke-linecap="round"/>${ticks}</g>
-    <g class="petals">${petals}</g>
-    <circle cx="60" cy="60" r="21" fill="#FFFDFE" stroke="#DBABBB" stroke-width="1.4"/>
-    <circle cx="${(60 + 58 * Math.cos(g)).toFixed(1)}" cy="${(60 + 58 * Math.sin(g)).toFixed(1)}" r="4" fill="#F2C94C" stroke="#FFFDFE" stroke-width="1.5"/>
+    <g class="ring2"><path d="${tk}" stroke="#DBABBB" stroke-width=".9" stroke-linecap="round"/></g>
+    <circle cx="60" cy="60" r="46" fill="none" stroke="#DBABBB" stroke-width="1"${ringDash ? ` stroke-dasharray="${ringDash}" stroke-linecap="round"` : ''}/>
+    ${double ? '<circle cx="60" cy="60" r="43" fill="none" stroke="#ECD4DF" stroke-width=".8"/>' : ''}
+    <g class="petals">
+      <path d="${star(p, q, 40, rot)}" fill="#F5E5EB" fill-opacity=".55" stroke="#C98BA2" stroke-width="1" stroke-linejoin="round"/>
+      ${inner ? `<path d="${poly(inner, 31, rot + Math.PI / p)}" fill="none" stroke="#DBABBB" stroke-width=".9" stroke-linejoin="round"/>` : `<circle cx="60" cy="60" r="29" fill="none" stroke="#DBABBB" stroke-width=".9" stroke-dasharray="1 3" stroke-linecap="round"/>`}
+    </g>
+    <circle cx="60" cy="60" r="21" fill="#FFFDFE" stroke="#29313A" stroke-opacity=".18" stroke-width="1.2"/>
+    <circle cx="${gx}" cy="${gy}" r="4" fill="#F2C94C" stroke="#FFFDFE" stroke-width="1.5"/>
     <svg x="47" y="47" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#29313A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${em(t.spec).replace(/class="a"/g, 'stroke="#C98BA2"')}</svg>
   </svg>`;
 }
