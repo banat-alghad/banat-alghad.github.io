@@ -322,7 +322,7 @@
   /* ---------- Bento cards ---------- */
   document.getElementById("bento").innerHTML = list.map(function (p, i) {
     var url = safeUrl(p.url);
-    var wide = (list.length % 3 === 2 && i < 2) ? " wide" : "";
+    var rem = list.length % 3, wide = (rem && i < (rem === 2 ? 2 : 4)) ? " wide" : ""; /* leftover cards become wide pairs so no row is left half-empty */
     var common = '<span class="ghost" aria-hidden="true">' + icon(p.icon, .7) + '</span>' +
       '<span class="ic" aria-hidden="true">' + icon(p.icon, 1.6) + '</span>';
     if (!url) {
