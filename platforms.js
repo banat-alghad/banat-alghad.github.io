@@ -34,15 +34,15 @@ window.PORTAL_PLATFORMS = [
   {
     id: "operational-plan",
     name: "الخطة التشغيلية",
-    desc: "نترجم الرؤية إلى برامج، ونتابع التنفيذ نحو الأهداف.",
-    url: "https://banat-alghad.github.io/plan/",
+    desc: "نترجم الرؤية إلى أولويات وبرامج ومبادرات واضحة.",
+    url: "https://banat-alghad.github.io/evaluation/",
     icon: "plan"
   },
   {
-    id: "external-evaluation",
-    name: "التقويم الخارجي",
-    desc: "نعرّف بخطتنا وأولوياتنا وبرامجنا لفريق التقويم الخارجي.",
-    url: "https://banat-alghad.github.io/evaluation/",
+    id: "plan-follow-up",
+    name: "آلية متابعة تنفيذ الخطة التشغيلية",
+    desc: "نتابع تنفيذ البرامج، ونرصد التقدّم نحو الأهداف.",
+    url: "https://banat-alghad.github.io/plan/",
     icon: "visit"
   },
   {
