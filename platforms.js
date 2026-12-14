@@ -35,7 +35,7 @@ window.PORTAL_PLATFORMS = [
     id: "operational-plan",
     name: "الخطة التشغيلية",
     desc: "نترجم الرؤية إلى برامج، ونتابع التنفيذ نحو الأهداف.",
-    url: "",
+    url: "https://banat-alghad.github.io/plan/",
     icon: "plan"
   },
   {

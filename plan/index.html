@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="ghad-public" content="1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آلية متابعة تنفيذ الخطة التشغيلية</title>
+<meta name="claude:search" content="تجربة ويب عربية غامرة تروي رحلة الخطة التشغيلية لمدرسة ابتدائية بالتمرير: افتتاحية سينمائية، أرقام عملاقة متحركة، رحلة من الهدف إلى البرنامج، آلية المتابعة، معرض أفقي لتسعة وثلاثين برنامجًا، ذاكرة العام بالتقويم الهجري، بصمة أداء شعاعية، أطلس شواهد وختام. ورديات باردة على أبيض واسع، مع مساحة إدارة منفصلة لإدخال البيانات والاعتماد. تشبه موقع معرض رقمي ومجلة تفاعلية.">
+<meta name="description" content="آلية متابعة تنفيذ الخطة التشغيلية — من التخطيط إلى الأثر — القسم الابتدائي ١٤٤٨هـ">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="xp.css">
+</head>
+<body class="xp-mode">
+<a class="sr" href="#home" id="skip">تخطي إلى المحتوى</a>
+
+<header class="xnav" id="xnav">
+  <a class="xnav-mark" href="#home" aria-label="الافتتاحية"><img src="assets/logo.jpg" alt="شعار مدارس بنات الغد الأهلية"></a>
+  <nav class="xnav-links" id="xnavLinks" aria-label="مشاهد الرحلة"></nav>
+  <div class="xnav-tools">
+    <button class="xnav-btn" id="xSearch" aria-label="بحث في البرامج (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 17a6.5 6.5 0 100-13 6.5 6.5 0 000 13zM15.5 15.5L21 21"/></svg></button>
+    <button class="xnav-btn xnav-tour" id="xTour"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg><span>الجولة</span></button>
+    <button class="xnav-btn xnav-index" id="xIndex" aria-expanded="false" aria-controls="xIndexPanel"><span class="xnav-cur" id="xCur">الافتتاحية</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h9"/></svg></button>
+  </div>
+  <div class="xnav-progress" aria-hidden="true"><i id="xProg"></i></div>
+</header>
+
+<div class="xindex" id="xIndexPanel" hidden><div class="xindex-in"><p class="xindex-k">رحلة الخطة</p><ol id="xIndexList"></ol><a class="xindex-admin" id="xAdminLink2" href="#admin" hidden>مساحة فريق العمل</a></div></div>
+
+<main id="xp" class="xp" tabindex="-1"><p class="xp-loading">جارٍ تحضير الرحلة…</p></main>
+
+<section class="story" id="story" hidden role="dialog" aria-modal="true" aria-labelledby="storyTitle" tabindex="-1"></section>
+
+<div class="xtour" id="xtour" hidden role="region" aria-label="الجولة الإشرافية"></div>
+
+<div class="app" id="app" hidden>
+  <aside class="rail" id="rail" aria-label="أقسام مساحة الإدارة"></aside>
+  <div class="main">
+    <header class="top">
+      <button class="btn icon-btn menuBtn" id="menuBtn" aria-label="فتح الأقسام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" style="width:20px;height:20px"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="crumb" id="crumb" aria-live="polite">مساحة فريق العمل</div>
+      <span class="mode" id="modeChip">جارٍ التحميل…</span>
+      <button class="btn sm" id="searchBtn" aria-label="بحث (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M10.5 17a6.5 6.5 0 100-13 6.5 6.5 0 000 13zM15.5 15.5L21 21"/></svg><span>بحث</span></button>
+      <a class="btn sm" href="#home">العودة إلى الرحلة</a>
+    </header>
+    <main class="view" id="view" tabindex="-1"><p class="muted">جارٍ التحميل…</p></main>
+    <footer class="site"><div style="display:flex;gap:12px;align-items:center"><img src="assets/logo.jpg" alt="شعار مدارس بنات الغد الأهلية"><div><b style="color:var(--ink)">شركة مدارس بنات الغد الأهلية</b><br>القسم الابتدائي · العام الدراسي ١٤٤٨هـ</div></div><span>مساحة فريق العمل · إدخال البيانات والمراجعة والاعتماد</span></footer>
+  </div>
+</div>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="views.js"></script>
+<script src="xp.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
